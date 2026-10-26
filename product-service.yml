@@ -13,6 +13,16 @@ spring:
       password: password
       authentication-database: admin
 
+app:
+  maintenance:
+    message: "Healthy - v1.0"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "refresh, health"
+
 server:
   port: 8080
   error:
