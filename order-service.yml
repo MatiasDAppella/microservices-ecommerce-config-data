@@ -16,5 +16,14 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+app:
+  orders-enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "refresh, health"
+
 server:
   port: 8081
