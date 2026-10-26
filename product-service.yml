@@ -3,15 +3,15 @@ spring:
     virtual:
       # Enable virtual threads for processing
       enabled: true
-    data:
-      mongodb:
-        # Default values here are considered implicit documentation (skipping credentials)
-        host: localhost
-        port: 27017
-        database: product-db
-        username: root
-        password: password
-        authentication-database: admin
+  data:
+    mongodb:
+      # Default values here are considered implicit documentation (skipping credentials)
+      host: localhost
+      port: 27017
+      database: product-db
+      username: root
+      password: password
+      authentication-database: admin
 
 server:
   port: 8080
