@@ -1,9 +1,44 @@
 spring:
   security:
     oauth2:
+      # Server config required for validate entry
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8080/realms/ecommerce-realm
+      # Client config required for TokenRelay
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/ecommerce-realm
+        registration:
+          api-gateway-client:
+            provider: keycloak
+            client-id: api-gateway-client
+            client-secret: J00iT3TNmzKUKfT9sOJgBuuo5SV81V6b
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
+            scope: openid
+
+cloud:
+  gateway:
+    default-filters:
+      - TokenRelay
+
+    routes:
+      - id: product-service
+        uri: lb://product-service
+        predicates:
+          - Path=/api/v1/product/**
+
+      - id: order-service
+        uri: lb://order-service
+        predicates:
+          - Path=/api/v1/order/**
+
+      - id: inventory-service
+        uri: lb://inventory-service
+        predicates:
+          - Path=/api/v1/inventory/**
 
 eureka:
   client:
