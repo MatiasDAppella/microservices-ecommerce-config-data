@@ -32,12 +32,16 @@ app:
   orders-enabled: true
 
 management:
-  endpoints:
+  endpoint:
     health:
       show-details: always
   health:
     circuitbreakers:
       enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "refresh, health, circuitbreakers"
 
 server:
   port: 8081
