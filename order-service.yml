@@ -60,6 +60,11 @@ resilience4j:
         waitDuration: 2s
         enableExponentialBackoff: true
         exponentialBackoffMultiplier: 2
+  timelimiter:
+    instances:
+      inventory:
+        timeoutDuration: 3s
+        cancelRunningFuture: true
 
 server:
   port: 8081
