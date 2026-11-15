@@ -2,6 +2,15 @@ spring:
   threads:
     virtual:
       enabled: true
+  rabbitmq:
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 3000ms
+          max-attempts: 3
+          max-interval: 10000ms
+          multiplier: 2.0         # Exponential Backoff (3s, 6s, 12s)
 
 eureka:
   client:
